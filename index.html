@@ -61,6 +61,7 @@
   .note{font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:18px 22px}
   footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px;text-align:center;background:var(--card)}
   @media (max-width:800px){.hero{grid-template-columns:1fr;padding:44px 24px 30px}nav{display:none}}
+  #visitas b{color:var(--green);font-weight:700;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -167,7 +168,7 @@
   <div class="wrap"><p class="note">Conteúdo educativo. As calculadoras fazem simulações com as taxas informadas por você e não consideram impostos nem tarifas. Nada aqui é recomendação de investimento; antes de decidir, compare as opções e, se precisar, consulte um profissional certificado.</p></div>
 </section>
 
-<footer>© <span id="y"></span> Sistemas Financeiros · sistemasfinanceiros.com.br</footer>
+<footer>© <span id="y"></span> Sistemas Financeiros · sistemasfinanceiros.com.br<span id="visitas" hidden> · <b></b> <i style="font-style:normal">visitas</i></span></footer>
 
 <script>
   const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:2});
@@ -216,6 +217,21 @@
     set('heroVal', brl(last));
   })();
   document.getElementById('y').textContent=new Date().getFullYear();
+</script>
+<script>
+/* Contador de visitantes (abacus.jasoncameron.dev, gratuito e sem conta). Conta uma visita por sessão do navegador. */
+(function(){
+  var el=document.getElementById('visitas'); if(!el||!window.fetch) return;
+  var url='https://abacus.jasoncameron.dev/', ns='nilsondj-sites', key='sistemasfinanceiros.com.br', flag='visita-contada-'+key, seen=false;
+  try{seen=sessionStorage.getItem(flag)==='1';}catch(e){}
+  fetch(url+(seen?'get/':'hit/')+ns+'/'+key).then(function(r){if(!r.ok) throw r.status; return r.json();}).then(function(d){
+    if(typeof d.value!=='number') return;
+    try{sessionStorage.setItem(flag,'1');}catch(e){}
+    el.querySelector('b').textContent=d.value.toLocaleString('pt-BR');
+    el.querySelector('i').textContent=d.value===1?'visita':'visitas';
+    el.hidden=false;
+  }).catch(function(){});
+})();
 </script>
 </body>
 </html>
