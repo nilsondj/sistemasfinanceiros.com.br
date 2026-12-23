@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistemas Financeiros · Personal finance made simple</title>
+<meta name="description" content="Free calculators and simple articles about personal finance: compound interest, emergency fund, loans and budgeting.">
+<style>
+  :root{
+    --bg:#f4f7f5; --card:#ffffff; --ink:#15231c; --muted:#5d6f66; --line:#dbe5df;
+    --green:#0f7a4d; --green-soft:#e3f2ea; --gold:#c08a1e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{background:var(--card);border-bottom:1px solid var(--line)}
+  .bar{display:flex;justify-content:space-between;align-items:center;height:66px}
+  .logo{font-weight:700;font-size:19px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px}
+  .logo svg{width:28px;height:28px}
+  nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:15px}
+  nav a:hover{color:var(--green)}
+  .hero{padding:72px 24px 56px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+  .pill{display:inline-block;background:var(--green-soft);color:var(--green);font-size:13px;font-weight:600;padding:5px 12px;border-radius:20px;margin-bottom:18px}
+  h1{font-size:clamp(34px,5vw,52px);line-height:1.1;letter-spacing:-1px}
+  h1 span{color:var(--green)}
+  .hero p{color:var(--muted);font-size:19px;margin-top:18px;max-width:520px}
+  .hero .btn{margin-top:28px}
+  .btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;padding:13px 24px;border-radius:10px;font-weight:600;border:none;cursor:pointer;font-size:16px}
+  .btn:hover{filter:brightness(1.1)}
+  .hero-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(15,122,77,.07)}
+  .hero-card small{color:var(--muted);font-size:13px}
+  .hero-card .big{font-size:36px;font-weight:700;color:var(--green);margin:4px 0 12px}
+  .bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:8px}
+  .bars > div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+  .bars > div > div{flex:none;background:var(--green);opacity:.85}
+  .bars > div > div.j{background:var(--gold);border-radius:5px 5px 0 0}
+  section{padding:64px 0}
+  h2{font-size:32px;letter-spacing:-.5px;margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:30px}
+  .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .tool h3{font-size:19px;margin-bottom:4px}
+  .tool .desc{color:var(--muted);font-size:14.5px;margin-bottom:18px}
+  label{display:block;font-size:13.5px;color:var(--muted);margin:12px 0 4px}
+  input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font-size:16px;font-family:inherit;background:#fbfdfc}
+  input:focus{outline:2px solid var(--green-soft);border-color:var(--green)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .result{margin-top:18px;background:var(--green-soft);border-radius:12px;padding:16px}
+  .result .main{font-size:26px;font-weight:700;color:var(--green)}
+  .result .det{font-size:14px;color:var(--muted);margin-top:4px}
+  .articles{display:grid;gap:14px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px}
+  summary{cursor:pointer;font-size:19px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";color:var(--green);font-size:24px;line-height:1}
+  details[open] summary:after{content:"−"}
+  details .tag{font-size:12px;color:var(--gold);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+  details p{color:#34453c;margin-top:12px}
+  details ul{margin:12px 0 0 22px;color:#34453c}
+  .note{font-size:14px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:18px 22px}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px;text-align:center;background:var(--card)}
+  @media (max-width:800px){.hero{grid-template-columns:1fr;padding:44px 24px 30px}nav{display:none}}
+  #visitas b{color:var(--green);font-weight:700;font-variant-numeric:tabular-nums}
+</style>
+<link rel="canonical" href="https://sistemasfinanceiros.com.br/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://sistemasfinanceiros.com.br/">
+<link rel="alternate" hreflang="en" href="https://sistemasfinanceiros.com.br/en/">
+<link rel="alternate" hreflang="es" href="https://sistemasfinanceiros.com.br/es/">
+<link rel="alternate" hreflang="x-default" href="https://sistemasfinanceiros.com.br/">
+<style>
+.langbar{font:600 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f7a4d;color:#ffffff}
+.langbar ul{list-style:none;margin:0 auto;padding:5px 20px;max-width:1080px;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:4px}
+.langbar li{margin:0;padding:0}
+.langbar a{display:inline-block;padding:7px 11px;border-radius:999px;color:inherit;text-decoration:none;opacity:.88}
+.langbar a:hover,.langbar a:focus-visible{opacity:1;text-decoration:underline}
+.langbar a[aria-current]{background:#ffffff;color:#0f7a4d;opacity:1;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="langbar" role="navigation" aria-label="Language"><ul><li><a href="/" hreflang="pt-BR" lang="pt-BR">Português</a></li><li><a href="/en/" hreflang="en" lang="en" aria-current="page">English</a></li><li><a href="/es/" hreflang="es" lang="es">Español</a></li></ul></div>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#"><svg viewBox="0 0 28 28"><rect width="28" height="28" rx="7" fill="#0f7a4d"/><path d="M7 19l5-5 4 3 6-8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Sistemas Financeiros</a>
+    <nav>
+      <a href="#calculadoras">Calculators</a>
+      <a href="#artigos">Articles</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <div>
+    <span class="pill">Free, no sign-up</span>
+    <h1>Understand your money and <span>decide with numbers</span>.</h1>
+    <p>Simple calculators and straightforward articles to organize your budget, build an emergency fund and see how interest adds up over time. Amounts are in Brazilian reais (R$).</p>
+    <a class="btn" href="#calculadoras">Use the calculators</a>
+  </div>
+  <div class="hero-card" aria-hidden="true">
+    <small>Example: R$ 300 a month at 0.8% a month for 10 years</small>
+    <div class="big" id="heroVal">R$ 0</div>
+    <div class="bars" id="heroBars"></div>
+    <small>Green: what you saved · Gold: what the interest earned</small>
+  </div>
+</div>
+
+<section id="calculadoras">
+  <div class="wrap">
+    <h2>Calculators</h2>
+    <p class="sub">Change the values and see the result right away.</p>
+    <div class="tools">
+      <div class="tool">
+        <h3>Compound interest</h3>
+        <p class="desc">What your money can grow into with monthly deposits.</p>
+        <div class="row">
+          <div><label for="jcIni">Initial amount (R$)</label><input id="jcIni" type="number" value="1000" min="0" step="100"></div>
+          <div><label for="jcMes">Monthly deposit (R$)</label><input id="jcMes" type="number" value="300" min="0" step="50"></div>
+        </div>
+        <div class="row">
+          <div><label for="jcTaxa">Monthly rate (%)</label><input id="jcTaxa" type="number" value="0.8" min="0" step="0.1"></div>
+          <div><label for="jcPrazo">Term (months)</label><input id="jcPrazo" type="number" value="120" min="1" step="12"></div>
+        </div>
+        <div class="result"><div class="main" id="jcOut">–</div><div class="det" id="jcDet"></div></div>
+      </div>
+
+      <div class="tool">
+        <h3>Emergency fund</h3>
+        <p class="desc">How much to set aside for the unexpected and how long it will take you.</p>
+        <div class="row">
+          <div><label for="reCusto">Monthly cost of living (R$)</label><input id="reCusto" type="number" value="3000" min="0" step="100"></div>
+          <div><label for="reMeses">Months of coverage</label><input id="reMeses" type="number" value="6" min="1" max="24" step="1"></div>
+        </div>
+        <div class="row">
+          <div><label for="reTem">Already saved (R$)</label><input id="reTem" type="number" value="2000" min="0" step="100"></div>
+          <div><label for="reGuarda">I save per month (R$)</label><input id="reGuarda" type="number" value="500" min="0" step="50"></div>
+        </div>
+        <div class="result"><div class="main" id="reOut">–</div><div class="det" id="reDet"></div></div>
+      </div>
+
+      <div class="tool">
+        <h3>Loan (fixed installments, Price table)</h3>
+        <p class="desc">Fixed installment, total paid and how much goes to interest alone.</p>
+        <div><label for="fiValor">Amount financed (R$)</label><input id="fiValor" type="number" value="30000" min="0" step="1000"></div>
+        <div class="row">
+          <div><label for="fiTaxa">Monthly rate (%)</label><input id="fiTaxa" type="number" value="1.5" min="0" step="0.1"></div>
+          <div><label for="fiN">Installments</label><input id="fiN" type="number" value="48" min="1" step="6"></div>
+        </div>
+        <div class="result"><div class="main" id="fiOut">–</div><div class="det" id="fiDet"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="artigos">
+  <div class="wrap">
+    <h2>Articles</h2>
+    <p class="sub">Quick reads, no jargon.</p>
+    <div class="articles">
+      <details open>
+        <summary><span><span class="tag">Organization</span><br>The 50-30-20 budget: a simple starting point</span></summary>
+        <p>The 50-30-20 rule splits your net income into three parts: 50% for needs (housing, bills, food, transportation), 30% for wants (leisure, shopping, subscriptions) and 20% for the future (savings, investments and paying off debt).</p>
+        <p>It is not a law. People with high rent or lower income may need 60% or 70% for needs. The value of the rule is in splitting your money into categories and deciding, before the month starts, how much goes to the future.</p>
+        <ul><li>For one month, write down everything that comes in and goes out.</li><li>Put each expense into one of the three parts.</li><li>Adjust the percentages to your situation and repeat the next month.</li></ul>
+      </details>
+      <details>
+        <summary><span><span class="tag">Security</span><br>Emergency fund: your first investment</span></summary>
+        <p>An emergency fund is money that covers the unexpected, such as losing income, a car repair or a health expense, without needing a loan or a credit card.</p>
+        <p>A common guideline is to save 3 to 6 months of living costs; people with variable income or who are self-employed often aim for 6 to 12 months. It should be kept in a low-risk investment you can withdraw quickly, because the goal is to have the money available, not to earn the most.</p>
+        <p>Use the calculator above to find your goal and how long it will take you to reach it.</p>
+      </details>
+      <details>
+        <summary><span><span class="tag">Interest</span><br>Compound interest: working for you or against you</span></summary>
+        <p>With compound interest, each month's interest starts earning interest the following month. Over time, growth speeds up, which is why starting early matters more than the amount you save.</p>
+        <p>The same mechanism works against you with debt. Revolving credit card balances and overdrafts charge high monthly rates, and the debt grows the same way an investment does, only faster. Before investing, it pays to clear the debts with the highest interest.</p>
+        <p>Use the loan calculator to compare how much interest you pay on a purchase in installments with interest.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap"><p class="note">Educational content. The calculators run simulations with the rates you enter and do not account for taxes or fees. Nothing here is investment advice; before deciding, compare your options and, if needed, consult a certified professional.</p></div>
+</section>
+
+<footer>© <span id="y"></span> Sistemas Financeiros · sistemasfinanceiros.com.br<span id="visitas" hidden> · <b></b> <i style="font-style:normal">visits</i></span></footer>
+
+<script>
+  const brl = v => v.toLocaleString('en-US',{style:'currency',currency:'BRL',currencyDisplay:'narrowSymbol',maximumFractionDigits:2});
+  const num = id => Math.max(0, parseFloat(document.getElementById(id).value) || 0);
+  const set = (id, t) => document.getElementById(id).textContent = t;
+
+  function fv(ini, mes, i, n){
+    if (i === 0) return ini + mes * n;
+    return ini * Math.pow(1+i, n) + mes * (Math.pow(1+i, n) - 1) / i;
+  }
+  function jc(){
+    const ini=num('jcIni'), mes=num('jcMes'), i=num('jcTaxa')/100, n=Math.round(num('jcPrazo'));
+    const total=fv(ini,mes,i,n), aportado=ini+mes*n;
+    set('jcOut', brl(total));
+    set('jcDet', `You saved ${brl(aportado)} and the interest earned ${brl(total-aportado)}.`);
+  }
+  function re(){
+    const meta=num('reCusto')*num('reMeses'), tem=num('reTem'), g=num('reGuarda');
+    const falta=Math.max(0, meta-tem);
+    set('reOut', `Goal: ${brl(meta)}`);
+    if (falta===0) set('reDet','Your fund is already complete.');
+    else if (g===0) set('reDet',`${brl(falta)} to go. Set a monthly amount to see how long it takes.`);
+    else { const m=Math.ceil(falta/g); set('reDet',`${brl(falta)} to go. Saving ${brl(g)} a month, you'll get there in ${m} ${m===1?'month':'months'}.`); }
+  }
+  function fi(){
+    const pv=num('fiValor'), i=num('fiTaxa')/100, n=Math.max(1,Math.round(num('fiN')));
+    const pmt = i===0 ? pv/n : pv*i/(1-Math.pow(1+i,-n));
+    const total=pmt*n;
+    set('fiOut', `${n} payments of ${brl(pmt)}`);
+    set('fiDet', `Total paid: ${brl(total)}, of which ${brl(total-pv)} is interest.`);
+  }
+  document.querySelectorAll('input').forEach(el => el.addEventListener('input', () => { jc(); re(); fi(); }));
+  jc(); re(); fi();
+
+  // Exemplo do topo
+  (function(){
+    const bars=document.getElementById('heroBars'), i=0.008;
+    let last=0;
+    for (let a=1;a<=10;a++){
+      const tot=fv(0,300,i,a*12), apor=300*a*12, max=fv(0,300,i,120);
+      const col=document.createElement('div');
+      const g=document.createElement('div'); g.style.height=(apor/max*100)+'%';
+      const j=document.createElement('div'); j.className='j'; j.style.height=((tot-apor)/max*100)+'%';
+      col.appendChild(j); col.appendChild(g); bars.appendChild(col); last=tot;
+    }
+    set('heroVal', brl(last));
+  })();
+  document.getElementById('y').textContent=new Date().getFullYear();
+</script>
+<script>
+/* Contador de visitantes (abacus.jasoncameron.dev, gratuito e sem conta). Conta uma visita por sessão do navegador. */
+(function(){
+  var el=document.getElementById('visitas'); if(!el||!window.fetch) return;
+  var url='https://abacus.jasoncameron.dev/', ns='nilsondj-sites', key='sistemasfinanceiros.com.br', flag='visita-contada-'+key, seen=false;
+  try{seen=sessionStorage.getItem(flag)==='1';}catch(e){}
+  fetch(url+(seen?'get/':'hit/')+ns+'/'+key).then(function(r){if(!r.ok) throw r.status; return r.json();}).then(function(d){
+    if(typeof d.value!=='number') return;
+    try{sessionStorage.setItem(flag,'1');}catch(e){}
+    el.querySelector('b').textContent=d.value.toLocaleString('en-US');
+    el.querySelector('i').textContent=d.value===1?'visit':'visits';
+    el.hidden=false;
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
